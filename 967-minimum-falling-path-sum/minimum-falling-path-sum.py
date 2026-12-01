@@ -1,17 +1,21 @@
+from functools import lru_cache
 class Solution:
     def minFallingPathSum(self, matrix: list[list[int]]) -> int:
-        m=len(matrix)
-        dp=[[float('inf')]*m for _ in range(m)]
-        dp[0]=matrix[0]
-        for r in range(1,m):
-            for c in range(m):
-                val=float('inf')
-                for col in(c-1,c,c+1):
-                    if 0<=col<m:
-                        val=min(val,dp[r-1][col])
-                dp[r][c]=matrix[r][c]+val
-        return min(dp[-1])
+        
+        n=len(matrix)
+        @lru_cache(None)
+        def func(r,c):
+            if r>=n or c<0 or c>=n:
+                return float('inf')
+            if r==n-1:
+                return matrix[r][c]
+            
+            val=float('inf')
+            for col in (c-1,c,c+1):
+                val=min(val,func(r+1,col))
+            return matrix[r][c]+val
+        return min([func(0,col) for col in range(n)] )
 
-
+                
 
         

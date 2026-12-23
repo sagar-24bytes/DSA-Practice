@@ -1,14 +1,16 @@
 class Solution:
-    def productExceptSelf(self, nums: List[int]) -> List[int]:
-        pre_prod=post_prod=1
-        ans=[]
-        for i in range(len(nums)):
-            ans.append(pre_prod)
-            pre_prod*=nums[i]
-        for j in range(len(nums)-1,-1,-1):
-            ans[j]*=post_prod
-            post_prod*=nums[j]
+    def productExceptSelf(self, nums: list[int]) -> list[int]:
+        n=len(nums)
+        ans=[1]*n
+        prod=1
+        for i in range(n):
+            ans[i]=prod
+            prod=nums[i]*prod
+        prod2=1
+        print(ans)
+        for j in range(n-1,-1,-1):
+            ans[j]*=prod2
+            prod2=nums[j]*prod2
         return ans
-
 
         

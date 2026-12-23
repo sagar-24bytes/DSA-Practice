@@ -1,9 +1,12 @@
 class Solution:
     def maxSubArray(self, nums: list[int]) -> int:
         n=len(nums)
-        dp=[float('-inf')]*n
-        dp[0]=nums[0]
+        prev=nums[0]
+        ans=nums[0]
         for i in range(1,n):
-            dp[i]=max(nums[i],dp[i-1]+nums[i])
-        return max(dp)
+            curr=max(nums[i],prev+nums[i])
+            ans=max(ans,curr)
+            prev=curr
+
+        return ans
         

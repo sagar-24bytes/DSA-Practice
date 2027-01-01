@@ -1,16 +1,14 @@
-class Solution(object):
-    def shiftingLetters(self, s, shifts):
-        """
-        :type s: str
-        :type shifts: List[int]
-        :rtype: str
-        """
+class Solution:
+    def shiftingLetters(self, s: str, shifts: list[int]) -> str:
+        n=len(shifts)
+        ans=""
+        tv=sum(shifts)
         total=0
-        res=""
-        sum_all=sum(shifts)
-        for n in range(len(shifts)):
-            k=sum_all-total
-            res+=chr((ord(s[n])-ord('a')+k)%26 + ord('a'))
-            total+=shifts[n]
-        return res
+        for i in range(n):
+            k=tv-total
+            total+=shifts[i]
+            ch=chr(ord('a') + ( ord(s[i])+k-ord('a')  )%26)
+            ans+=ch
+        return ans
+
         

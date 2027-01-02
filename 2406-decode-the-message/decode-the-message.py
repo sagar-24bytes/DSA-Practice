@@ -1,25 +1,15 @@
-class Solution(object):
-    def decodeMessage(self, key, message):
-        """
-        :type key: str
-        :type message: str
-        :rtype: str
-        """
-        code={}
-        x=0
-        for m in range(len(key)):
-            if key[m].islower() and key[m] not in code:
-                code[key[m]]=chr(ord('a')+x)
-                x+=1
-                if x==26:
-                    break
+class Solution:
+    def decodeMessage(self, key: str, message: str) -> str:
+        table={}
+        val=97
+        for ch in key:
+            if ch.isalpha() and ch not in table:
+                table[ch]=chr(val)
+                val+=1
         ans=""
-        for m in message:
-            if m.islower():
-                ans+=code[m]
+        for ch in message:
+            if ch==" ":
+                ans+=" "
             else:
-                ans+=m
+                ans+=table[ch]
         return ans
-            
-
-        

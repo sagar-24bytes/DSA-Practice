@@ -7,17 +7,17 @@ class Solution:
         while l<=r:
             left=height[l]
             right=height[r]
-            if left>l_most:
-                l_most=left
-            else:
-                ans+=(l_most-left)
-            if right>r_most:
-                r_most=right
-            else:
-                ans+=(r_most-right)
             if left<=right:
+                if left>l_most:
+                    l_most=left
+                else:
+                    ans+=(l_most-left)
                 l+=1
             else:
+                if right>r_most:
+                    r_most=right
+                else:
+                    ans+=(r_most-right)
                 r-=1
         return ans
 

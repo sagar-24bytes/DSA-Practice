@@ -1,26 +1,15 @@
-class Solution(object):
-    def minSubArrayLen(self, target, nums):
-        """
-        :type target: int
-        :type nums: List[int]
-        :rtype: int
-        """
+class Solution:
+    def minSubArrayLen(self, target: int, nums: list[int]) -> int:
+        ans=float('inf')
         left=0
-        min_len=float('inf')
-        curr_sum=0
-        
+        total=0
         for right in range(len(nums)):
-            curr_sum+=nums[right]
-            while curr_sum>=target:
-                min_len=min(min_len,right-left+1)
-                curr_sum-=nums[left]
+            total+=nums[right]
+            while total>=target:
+                ans=min(ans,right-left+1)
+                total-=nums[left]
                 left+=1
-                
-                
-        if min_len==float('inf'):
-            return 0
-        else:
-            return min_len
 
-
+            
+        return ans if ans!=float('inf') else 0
         
